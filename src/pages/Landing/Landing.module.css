@@ -1,0 +1,59 @@
+.hero {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  margin-left: -50vw;
+  margin-top: -32px;
+  margin-bottom: 40px;
+  padding: 60px 24px 52px;
+  background: linear-gradient(160deg, #e8eef8 0%, #f5f7ff 40%, #fffdf7 100%);
+  border-bottom: 1px solid #e0e4f0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  text-align: center;
+}
+
+.heroLogo {
+  height: 96px;
+  width: auto;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 6px 18px rgba(21, 101, 192, 0.18));
+}
+
+.heroTitle {
+  font-size: 2.6rem !important;
+  font-weight: 800 !important;
+  color: #1a237e !important;
+  letter-spacing: -0.5px !important;
+  margin-bottom: 10px !important;
+  line-height: 1.15 !important;
+}
+
+.heroSubtitle {
+  font-size: 1rem !important;
+  color: #7986a3 !important;
+  margin-bottom: 28px !important;
+  letter-spacing: 0.2px !important;
+}
+
+.loadingWrapper {
+  display: flex;
+  justify-content: center;
+  padding: 48px 0;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 64px 0;
+}
+
+.emptyIcon {
+  font-size: 64px !important;
+  margin-bottom: 16px;
+  opacity: 0.3;
+}
+
+.alert {
+  margin-bottom: 24px;
+}

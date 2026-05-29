@@ -1,0 +1,33 @@
+.form {
+  display: flex;
+  gap: 8px;
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+
+  .bookSearch :global(.MuiOutlinedInput-root) {
+    border-radius: 50px;
+    background-color: #fafafa;
+  }
+
+  .bookSearch :global(.MuiOutlinedInput-root.Mui-focused) {
+    background-color: #fafafa;
+  }
+
+  .bookSearch :global(input:-webkit-autofill),
+  .bookSearch :global(input:-webkit-autofill:hover),
+  .bookSearch :global(input:-webkit-autofill:focus) {
+    -webkit-box-shadow: 0 0 0px 1000px #fafafa inset;
+    box-shadow: 0 0 0px 1000px #fafafa inset;
+  }
+
+  .bookSearch :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
+    border-color: rgba(0, 0, 0, 0.23) !important;
+    border-width: 1px !important;
+  }
+
+  .bookSearch
+    :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline) {
+    border-color: #1976d2;
+  }
+}

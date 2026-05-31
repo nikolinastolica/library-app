@@ -1,19 +1,25 @@
-import { useState } from 'react'
-import { Card, CardActionArea, CardMedia, CardContent, Typography } from '@mui/material'
-import MenuBookIcon from '@mui/icons-material/MenuBook'
-import { getCoverUrl } from '../../api/books'
-import { Book } from '../../types/book'
-import styles from './BookCard.module.css'
+import { useState } from "react";
+import {
+  Card,
+  CardActionArea,
+  CardMedia,
+  CardContent,
+  Typography,
+} from "@mui/material";
+import MenuBookIcon from "@mui/icons-material/MenuBook";
+import { getCoverUrl } from "../../api/books";
+import { Book } from "../../types/book";
+import styles from "./BookCard.module.css";
 
 interface BookCardProps {
-  book: Book
-  onClick: () => void
+  book: Book;
+  onClick: () => void;
 }
 
 export default function BookCard({ book, onClick }: BookCardProps) {
-  const [imgError, setImgError] = useState(false)
-  const author = book.author_name?.[0] ?? 'Unknown author'
-  const year = book.first_publish_year ?? null
+  const [imgError, setImgError] = useState(false);
+  const author = book.author_name?.[0] ?? "Unknown author";
+  const year = book.first_publish_year ?? null;
 
   return (
     <Card className={styles.card}>
@@ -25,7 +31,7 @@ export default function BookCard({ book, onClick }: BookCardProps) {
         ) : (
           <CardMedia
             component="img"
-            image={getCoverUrl(book.cover_i) ?? ''}
+            image={getCoverUrl(book.cover_i) ?? ""}
             alt={book.title}
             loading="lazy"
             onError={() => setImgError(true)}
@@ -47,5 +53,5 @@ export default function BookCard({ book, onClick }: BookCardProps) {
         </CardContent>
       </CardActionArea>
     </Card>
-  )
+  );
 }

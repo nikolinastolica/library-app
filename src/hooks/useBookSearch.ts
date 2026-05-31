@@ -9,13 +9,13 @@ export function useBookSearch() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [results, setResults] = useState<Book[]>([]);
   const [fetchedQuery, setFetchedQuery] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const urlPage = parseInt(searchParams.get("page") || "1", 10);
   const page = isNaN(urlPage) || urlPage < 1 ? 1 : urlPage;
   const currentQuery = searchParams.get("q") || "";
 
-  const loading = Boolean(currentQuery) && currentQuery !== fetchedQuery && !error;
   const hasSearched = fetchedQuery !== null;
 
   const withPageUpdated = (newPage: number) => (prev: URLSearchParams) => {
@@ -37,18 +37,35 @@ export function useBookSearch() {
   useEffect(() => {
     if (!currentQuery || currentQuery === fetchedQuery) return;
     let cancelled = false;
-    searchBooks(currentQuery)
-      .then((books) => {
-        if (!cancelled) { setError(null); setResults(books); setFetchedQuery(currentQuery); }
-      })
-      .catch(() => { if (!cancelled) { setError("Something went wrong. Please try again."); setFetchedQuery(currentQuery); } });
-    return () => { cancelled = true; };
+    const fetchBooks = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const books = await searchBooks(currentQuery);
+        if (!cancelled) {
+          setResults(books);
+          setFetchedQuery(currentQuery);
+        }
+      } catch {
+        if (!cancelled) {
+          setError("Something went wrong. Please try again.");
+          setFetchedQuery(currentQuery);
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+    fetchBooks();
+    return () => {
+      cancelled = true;
+    };
   }, [currentQuery, fetchedQuery]);
 
   const clear = () => {
     setResults([]);
     setFetchedQuery(null);
     setError(null);
+    setLoading(false);
     setSearchParams({}, { replace: true });
   };
 

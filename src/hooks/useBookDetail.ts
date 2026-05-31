@@ -24,7 +24,9 @@ export function useBookDetail(workId: string | undefined) {
       }
     };
     fetchDetails();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [workId]);
 
   const description =

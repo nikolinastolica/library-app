@@ -8,7 +8,6 @@ import { Book } from "../../types/book";
 import styles from "./Landing.module.css";
 
 export default function Landing() {
-
   const navigate = useNavigate();
   const {
     results,
@@ -61,7 +60,7 @@ export default function Landing() {
       )}
 
       {error && (
-        <Alert severity="error" style={{ marginBottom: 24 }}>
+        <Alert severity="error" className={styles.alert}>
           {error}
         </Alert>
       )}

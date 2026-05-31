@@ -1,5 +1,5 @@
-import { Card, CardContent, Skeleton } from '@mui/material'
-import styles from './BookCard.module.css'
+import { Card, CardContent, Skeleton } from "@mui/material";
+import styles from "./BookCard.module.css";
 
 export default function BookCardSkeleton() {
   return (
@@ -11,5 +11,5 @@ export default function BookCardSkeleton() {
         <Skeleton variant="text" width="35%" height={16} />
       </CardContent>
     </Card>
-  )
+  );
 }

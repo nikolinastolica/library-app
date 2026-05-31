@@ -1,17 +1,17 @@
-import { useParams, useNavigate } from 'react-router-dom'
-import { Button, Chip, Divider, Alert } from '@mui/material'
-import ArrowBackIcon from '@mui/icons-material/ArrowBack'
-import { getCoverUrl } from '../../api/books'
-import { useBookDetail } from '../../hooks/useBookDetail'
-import BookDetailSkeleton from './BookDetailSkeleton'
-import styles from './BookDetail.module.css'
+import { useParams, useNavigate } from "react-router-dom";
+import { Button, Chip, Divider, Alert } from "@mui/material";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import { getCoverUrl } from "../../api/books";
+import { useBookDetail } from "../../hooks/useBookDetail";
+import BookDetailSkeleton from "./BookDetailSkeleton";
+import styles from "./BookDetail.module.css";
 
 export default function BookDetail() {
-  const { workId } = useParams<{ workId: string }>()
-  const navigate = useNavigate()
+  const { workId } = useParams<{ workId: string }>();
+  const navigate = useNavigate();
 
-  const { details, loading, error, description } = useBookDetail(workId)
-  const coverUrl = getCoverUrl(details?.covers?.[0])
+  const { details, loading, error, description } = useBookDetail(workId);
+  const coverUrl = getCoverUrl(details?.covers?.[0]);
 
   return (
     <div className={styles.page}>
@@ -32,7 +32,9 @@ export default function BookDetail() {
       {!loading && !error && !details && (
         <Alert severity="warning">
           Book not found.
-          <Button size="small" onClick={() => navigate(-1)}>Go back</Button>
+          <Button size="small" onClick={() => navigate(-1)}>
+            Go back
+          </Button>
         </Alert>
       )}
 
@@ -53,7 +55,7 @@ export default function BookDetail() {
             <h1 className={styles.bookTitle}>{details.title}</h1>
 
             {details.subjects && details.subjects.length > 0 && (
-              <div className={styles.authors}>
+              <div className={styles.chips}>
                 {details.subjects.slice(0, 8).map((s) => (
                   <Chip key={s} label={s} size="small" variant="outlined" />
                 ))}
@@ -68,5 +70,5 @@ export default function BookDetail() {
         </div>
       )}
     </div>
-  )
+  );
 }

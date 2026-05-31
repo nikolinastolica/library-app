@@ -15,7 +15,7 @@ export default function BookDetailSkeleton() {
           height={52}
           style={{ marginBottom: 12 }}
         />
-        <div className={styles.authors}>
+        <div className={styles.chips}>
           <Skeleton variant="rounded" width={90} height={26} />
           <Skeleton variant="rounded" width={110} height={26} />
         </div>

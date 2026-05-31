@@ -80,3 +80,6 @@
   color: var(--color-text-secondary);
   margin: 0;
 }
+.alert {
+  margin-bottom: 24px;
+}

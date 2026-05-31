@@ -1,21 +1,23 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 
 :root {
   --color-primary: #166534;
-  --color-primary-light: #15803D;
-  --color-primary-dark: #14532D;
-  --color-bg: #F5EFE6;
+  --color-primary-light: #15803d;
+  --color-primary-dark: #14532d;
+  --color-bg: #f5efe6;
   --color-paper: #ffffff;
-  --color-text: #0F172A;
+  --color-text: #0f172a;
   --color-text-secondary: #475569;
-  --color-divider: #E2E8F0;
-  --color-success: #10B981;
-  --color-error: #EF4444;
+  --color-divider: #e2e8f0;
+  --color-success: #10b981;
+  --color-error: #ef4444;
   --color-grey-100: #f3f4f6;
   --color-grey-400: #9ca3af;
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 

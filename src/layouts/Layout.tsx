@@ -1,5 +1,5 @@
-import { Container } from '@mui/material'
 import { ReactNode } from 'react'
+import styles from './Layout.module.css'
 
 interface LayoutProps {
   children: ReactNode
@@ -7,8 +7,8 @@ interface LayoutProps {
 
 export default function Layout({ children }: LayoutProps) {
   return (
-    <Container maxWidth="xl" sx={{ py: 4 }}>
+    <div className={styles.layout}>
       {children}
-    </Container>
+    </div>
   )
 }

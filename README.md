@@ -1,16 +1,61 @@
-# React + Vite
+# Library App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A book discovery app built with React 19, TypeScript, and Material UI. Search millions of titles via the [Open Library](https://openlibrary.org) API, browse results with pagination, and view detailed book pages.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Full-text book search with URL-driven state (shareable, back-button safe)
+- Paginated results grid
+- Book detail page with cover, authors, publisher, pages, and description
+- Previously viewed books persisted in `localStorage`
+- Responsive layout — 2 → 3 → 4 → 5 columns across breakpoints
 
-## React Compiler
+## Getting started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+The app runs at `http://localhost:5173` by default.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Environment variables
+
+Copy `.env.example` to `.env` (defaults point to the public Open Library API):
+
+```
+VITE_API_BASE_URL=https://openlibrary.org
+VITE_COVERS_BASE_URL=https://covers.openlibrary.org
+```
+
+## Scripts
+
+| Command            | Description              |
+| ------------------ | ------------------------ |
+| `npm run dev`      | Start dev server         |
+| `npm run build`    | Production build         |
+| `npm run preview`  | Preview production build |
+| `npm run lint`     | Run ESLint               |
+| `npm run test`     | Run tests in watch mode  |
+| `npm run test:run` | Run tests once (CI)      |
+
+## Tech stack
+
+- [React 19](https://react.dev) + [TypeScript](https://www.typescriptlang.org)
+- [Vite 8](https://vite.dev) — build tool
+- [React Router v7](https://reactrouter.com) — client-side routing
+- [Material UI v9](https://mui.com) — component library
+- [Vitest](https://vitest.dev) + [Testing Library](https://testing-library.com) — unit tests
+
+## Project structure
+
+```
+src/
+├── api/          # Open Library API integration
+├── components/   # Reusable UI (BookCard, BookContainer, SearchBar, ErrorBoundary, Navbar)
+├── hooks/        # Custom hooks (useBookSearch, useBookDetail, useLocalStorage)
+├── layouts/      # Page layout wrappers
+├── pages/        # Route-level components (Landing, BookDetail, NotFound)
+├── types/        # TypeScript interfaces
+└── test/         # Test setup
+```

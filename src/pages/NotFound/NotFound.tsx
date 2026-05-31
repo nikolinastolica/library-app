@@ -1,5 +1,5 @@
-import { Typography, Button } from '@mui/material'
 import { useNavigate } from 'react-router-dom'
+import { Button } from '@mui/material'
 import styles from './NotFound.module.css'
 
 export default function NotFound() {
@@ -7,10 +7,8 @@ export default function NotFound() {
 
   return (
     <div className={styles.wrapper}>
-      <Typography variant="h3" gutterBottom>404</Typography>
-      <Typography variant="body1" color="text.secondary" gutterBottom>
-        Page not found
-      </Typography>
+      <h1 className={styles.code}>404</h1>
+      <p className={styles.message}>Page not found</p>
       <Button variant="contained" onClick={() => navigate('/')}>
         Back to home
       </Button>

@@ -1,6 +1,33 @@
-@import url('https://fonts.googleapis.com/css2?family=Lato...');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-*, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; font-family: 'Lato', sans-serif; }
+:root {
+  --color-primary: #166534;
+  --color-primary-light: #15803D;
+  --color-primary-dark: #14532D;
+  --color-bg: #F5EFE6;
+  --color-paper: #ffffff;
+  --color-text: #0F172A;
+  --color-text-secondary: #475569;
+  --color-divider: #E2E8F0;
+  --color-success: #10B981;
+  --color-error: #EF4444;
+  --color-grey-100: #f3f4f6;
+  --color-grey-400: #9ca3af;
+}
 
-#root { height: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Roboto", sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+#root {
+  min-height: 100vh;
+}

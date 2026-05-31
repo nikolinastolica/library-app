@@ -1,11 +1,5 @@
 .card {
   height: 400px;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.card:hover {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-  transform: translateY(-2px);
 }
 
 .actionArea {
@@ -15,13 +9,21 @@
   height: 100%;
 }
 
-.media {
+.imgFallback {
   height: 300px;
-  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-grey-100);
 }
 
-/* Two-class specificity beats MUI's single emotion class */
-.card .content {
+.media {
+  height: 300px;
+  object-fit: contain;
+  background-color: var(--color-grey-100);
+}
+
+.content {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -29,28 +31,19 @@
   padding: 12px;
 }
 
-.card .content:last-child {
+.content:last-child {
   padding-bottom: 12px;
 }
 
-.title {
-  margin: 0;
-  font-size: 0.875rem;
+.bookTitle {
   font-weight: 500;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-.author {
-  font-size: 0.75rem;
-  color: #757575;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.textSecondary {
+  color: var(--color-text-secondary);
 }
 
-.year {
-  font-size: 0.75rem;
-  color: #757575;
+.fallbackIcon {
+  font-size: 64px;
+  color: var(--color-grey-400);
 }

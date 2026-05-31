@@ -6,3 +6,16 @@
   padding: 96px 0;
   text-align: center;
 }
+
+.code {
+  font-size: 3rem;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  color: var(--color-text);
+}
+
+.message {
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  margin: 0 0 24px 0;
+}

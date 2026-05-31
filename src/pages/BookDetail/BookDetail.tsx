@@ -1,86 +1,72 @@
-import { useParams, useLocation, useNavigate } from 'react-router-dom'
-import { Typography, Button, Grid, Chip, Divider, CircularProgress, Alert, Paper } from '@mui/material'
+import { useParams, useNavigate } from 'react-router-dom'
+import { Button, Chip, Divider, Alert } from '@mui/material'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import { getCoverUrl } from '../../api/books'
-import { LocationState } from '../../types/book'
 import { useBookDetail } from '../../hooks/useBookDetail'
+import BookDetailSkeleton from './BookDetailSkeleton'
 import styles from './BookDetail.module.css'
 
 export default function BookDetail() {
   const { workId } = useParams<{ workId: string }>()
-  const { state } = useLocation() as { state: LocationState | null }
   const navigate = useNavigate()
-  const book = state?.book
 
   const { details, loading, error, description } = useBookDetail(workId)
+  const coverUrl = getCoverUrl(details?.covers?.[0])
 
   return (
-    <>
-      <Button startIcon={<ArrowBackIcon />} onClick={() => navigate(-1)} className={styles.backButton}>
-        Back to search
-      </Button>
+    <div className={styles.page}>
+      <div className={styles.backBar}>
+        <Button
+          startIcon={<ArrowBackIcon />}
+          onClick={() => navigate(-1)}
+          className={styles.backBtn}
+        >
+          Go back
+        </Button>
+      </div>
 
-      {loading && (
-        <div className={styles.loadingWrapper}>
-          <CircularProgress />
-        </div>
-      )}
+      {loading && <BookDetailSkeleton />}
 
       {error && <Alert severity="error">{error}</Alert>}
 
+      {!loading && !error && !details && (
+        <Alert severity="warning">
+          Book not found.
+          <Button size="small" onClick={() => navigate(-1)}>Go back</Button>
+        </Alert>
+      )}
+
       {!loading && details && (
-        <Grid container spacing={4}>
-          <Grid size={{ xs: 12, sm: 4, md: 3 }}>
-            <img
-              src={getCoverUrl(book?.cover_i ?? details.covers?.[0])}
-              alt={book?.title ?? details.title}
-              className={styles.coverImage}
-            />
-          </Grid>
+        <div className={styles.paper}>
+          <div className={styles.coverCol}>
+            {coverUrl && (
+              <img
+                src={coverUrl}
+                alt={details.title}
+                loading="lazy"
+                className={styles.coverImg}
+              />
+            )}
+          </div>
 
-          <Grid size={{ xs: 12, sm: 8, md: 9 }}>
-            <Typography variant="h4" gutterBottom>
-              {book?.title ?? details.title}
-            </Typography>
+          <div className={styles.infoCol}>
+            <h1 className={styles.bookTitle}>{details.title}</h1>
 
-            <div className={styles.authorChips}>
-              {book?.author_name?.map((a) => (
-                <Chip key={a} label={a} size="small" variant="outlined" />
-              ))}
-            </div>
-
-            <Paper variant="outlined" className={styles.metaPaper}>
-              <Grid container spacing={2}>
-                {book?.first_publish_year && (
-                  <Grid size={{ xs: 6, sm: 3 }}>
-                    <Typography variant="caption" color="text.secondary">First published</Typography>
-                    <Typography variant="body2">{book.first_publish_year}</Typography>
-                  </Grid>
-                )}
-                {book?.publisher?.[0] && (
-                  <Grid size={{ xs: 6, sm: 3 }}>
-                    <Typography variant="caption" color="text.secondary">Publisher</Typography>
-                    <Typography variant="body2">{book.publisher[0]}</Typography>
-                  </Grid>
-                )}
-                {book?.number_of_pages_median && (
-                  <Grid size={{ xs: 6, sm: 3 }}>
-                    <Typography variant="caption" color="text.secondary">Pages</Typography>
-                    <Typography variant="body2">{book.number_of_pages_median}</Typography>
-                  </Grid>
-                )}
-              </Grid>
-            </Paper>
+            {details.subjects && details.subjects.length > 0 && (
+              <div className={styles.authors}>
+                {details.subjects.slice(0, 8).map((s) => (
+                  <Chip key={s} label={s} size="small" variant="outlined" />
+                ))}
+              </div>
+            )}
 
             <Divider className={styles.divider} />
 
-            <Typography variant="h6" gutterBottom>About this book</Typography>
-            <Typography variant="body2" color="text.secondary" className={styles.description}>
-              {description}
-            </Typography>
-          </Grid>
-        </Grid>
+            <h2 className={styles.aboutHeading}>About this book</h2>
+            <p className={styles.description}>{description}</p>
+          </div>
+        </div>
       )}
-    </>
+    </div>
   )
 }

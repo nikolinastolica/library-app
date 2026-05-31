@@ -1,68 +1,82 @@
-import { useState, useEffect } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import { searchBooks } from '../api/books'
-import { Book } from '../types/book'
+import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
+import { searchBooks } from "../api/books";
+import { Book } from "../types/book";
 
-const ITEMS_PER_PAGE = 16
+const ITEMS_PER_PAGE_RESULTS = 15;
 
 export function useBookSearch() {
-  const [searchParams, setSearchParams] = useSearchParams()
-  const [results, setResults] = useState<Book[]>([])
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-  const [hasSearched, setHasSearched] = useState(false)
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [results, setResults] = useState<Book[]>([]);
+  const [fetchedQuery, setFetchedQuery] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-  const urlPage = parseInt(searchParams.get('page') || '1', 10)
-  const page = isNaN(urlPage) || urlPage < 1 ? 1 : urlPage
-  const currentQuery = searchParams.get('q') || ''
+  const urlPage = parseInt(searchParams.get("page") || "1", 10);
+  const page = isNaN(urlPage) || urlPage < 1 ? 1 : urlPage;
+  const currentQuery = searchParams.get("q") || "";
+
+  const loading = Boolean(currentQuery) && currentQuery !== fetchedQuery && !error;
+  const hasSearched = fetchedQuery !== null;
+
+  const withPageUpdated = (newPage: number) => (prev: URLSearchParams) => {
+    const next = new URLSearchParams(prev);
+    next.set("page", String(newPage));
+    return next;
+  };
 
   const setPage = (newPage: number) => {
-    setSearchParams(prev => {
-      const next = new URLSearchParams(prev)
-      next.set('page', String(newPage))
-      return next
-    }, { replace: true })
-  }
+    setSearchParams(withPageUpdated(newPage), { replace: true });
+  };
 
-  const search = async (term: string) => {
-    setLoading(true)
-    setError(null)
-    setSearchParams({ q: term, page: '1' }, { replace: true })
-    try {
-      const books = await searchBooks(term)
-      setResults(books)
-      setHasSearched(true)
-    } catch {
-      setError('Something went wrong. Please try again.')
-    } finally {
-      setLoading(false)
-    }
-  }
+  const search = (term: string) => {
+    setFetchedQuery(null);
+    setError(null);
+    setSearchParams({ q: term, page: "1" }, { replace: true });
+  };
 
-  // Restore search results when returning to the page with a query in the URL
   useEffect(() => {
-    const q = searchParams.get('q')
-    if (!q) return
-    setLoading(true)
-    setError(null)
-    searchBooks(q)
-      .then(books => {
-        setResults(books)
-        setHasSearched(true)
+    if (!currentQuery || currentQuery === fetchedQuery) return;
+    let cancelled = false;
+    searchBooks(currentQuery)
+      .then((books) => {
+        if (!cancelled) { setError(null); setResults(books); setFetchedQuery(currentQuery); }
       })
-      .catch(() => setError('Something went wrong. Please try again.'))
-      .finally(() => setLoading(false))
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+      .catch(() => { if (!cancelled) { setError("Something went wrong. Please try again."); setFetchedQuery(currentQuery); } });
+    return () => { cancelled = true; };
+  }, [currentQuery, fetchedQuery]);
 
   const clear = () => {
-    setResults([])
-    setHasSearched(false)
-    setError(null)
-    setSearchParams({}, { replace: true })
-  }
+    setResults([]);
+    setFetchedQuery(null);
+    setError(null);
+    setSearchParams({}, { replace: true });
+  };
 
-  const pageCount = Math.ceil(results.length / ITEMS_PER_PAGE)
-  const paginatedResults = results.slice((page - 1) * ITEMS_PER_PAGE, page * ITEMS_PER_PAGE)
+  const pageCountResult = Math.ceil(results.length / ITEMS_PER_PAGE_RESULTS);
+  const existingPage =
+    pageCountResult > 0 ? Math.min(page, pageCountResult) : 1;
+  const paginatedResults = results.slice(
+    (existingPage - 1) * ITEMS_PER_PAGE_RESULTS,
+    existingPage * ITEMS_PER_PAGE_RESULTS,
+  );
 
-  return { results, paginatedResults, loading, error, hasSearched, page, pageCount, setPage, search, clear, currentQuery }
+  useEffect(() => {
+    if (pageCountResult > 0 && page > pageCountResult) {
+      setSearchParams(withPageUpdated(pageCountResult), { replace: true });
+    }
+  }, [page, pageCountResult, setSearchParams]);
+
+  return {
+    results,
+    paginatedResults,
+    loading,
+    error,
+    hasSearched,
+    page: existingPage,
+    pageCountResult,
+    setPage,
+    search,
+    clear,
+    currentQuery,
+  };
 }
